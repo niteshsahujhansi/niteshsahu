@@ -15,7 +15,7 @@ export function Hackathon() {
         {/* Simple Section Header */}
         <div className="space-y-1">
           <div className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
-            <Trophy className="w-3.5 h-3.5 text-amber-500" />
+            <Trophy className="w-3.5 h-3.5 text-zinc-500 dark:text-zinc-400" />
             <span>Hackathon Spotlight</span>
           </div>
           <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950 dark:text-white">
@@ -29,7 +29,7 @@ export function Hackathon() {
           <div className="flex flex-wrap items-center justify-between gap-3 pb-3.5 border-b border-zinc-100 dark:border-zinc-800/80">
             <div className="flex flex-wrap items-center gap-2 text-xs">
               <span className="font-semibold text-zinc-900 dark:text-zinc-100 flex items-center gap-1.5">
-                <Trophy className="w-4 h-4 text-amber-500" />
+                <Trophy className="w-4 h-4 text-zinc-700 dark:text-zinc-300" />
                 <span>{item.event}</span>
               </span>
               <span className="text-zinc-300 dark:text-zinc-700">•</span>
@@ -62,7 +62,7 @@ export function Hackathon() {
 
               {/* Compact Minimalist Badges */}
               <div className="flex flex-wrap items-center gap-1.5 text-xs">
-                <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400 border border-emerald-200/60 dark:border-emerald-800/40">
+                <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium bg-zinc-100 text-zinc-800 dark:bg-zinc-800 dark:text-zinc-200 border border-zinc-200/70 dark:border-zinc-700">
                   Position 67 · Score: {item.score}
                 </span>
                 <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium bg-zinc-100 text-zinc-700 dark:bg-zinc-800/80 dark:text-zinc-300 border border-zinc-200/60 dark:border-zinc-700/60">
@@ -180,7 +180,7 @@ export function Hackathon() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1 text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100 sm:ml-auto"
                 >
-                  <Award className="w-3.5 h-3.5 text-amber-500" />
+                  <Award className="w-3.5 h-3.5 text-zinc-500 dark:text-zinc-400" />
                   <span>View Official Certificate</span>
                   <ArrowUpRight className="w-3 h-3" />
                 </a>

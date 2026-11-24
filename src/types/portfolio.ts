@@ -15,6 +15,18 @@ export interface SkillCategory {
   skills: string[];
 }
 
+export interface TechnicalSkillGroup {
+  label: string;
+  skills: string[];
+}
+
+export interface TechnicalDomain {
+  id: string;
+  title: string;
+  iconName?: string;
+  groups: TechnicalSkillGroup[];
+}
+
 export interface ExperienceHighlight {
   hook: string;
   detail: string;
@@ -124,6 +136,7 @@ export interface TechnicalAssignment {
 export interface PortfolioData {
   personal: PersonalInfo;
   skillCategories: SkillCategory[];
+  technicalMatrix?: TechnicalDomain[];
   experiences: ExperienceItem[];
   principles: PrinciplePillar[];
   projects: ProjectItem[];

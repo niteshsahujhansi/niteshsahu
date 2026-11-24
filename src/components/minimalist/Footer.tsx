@@ -26,7 +26,7 @@ export function Footer() {
         <div className="rounded-3xl border border-zinc-200 bg-white p-8 sm:p-10 dark:border-zinc-800 dark:bg-zinc-900/60 shadow-xs space-y-8">
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6 pb-8 border-b border-zinc-100 dark:border-zinc-800">
             <div className="space-y-2">
-              <span className="text-xs font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+              <span className="text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
                 Let&apos;s Connect
               </span>
               <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950 dark:text-white">
@@ -54,8 +54,8 @@ export function Footer() {
               >
                 {copied ? (
                   <>
-                    <Check className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
-                    <span className="text-emerald-600 dark:text-emerald-400">Copied!</span>
+                    <Check className="w-4 h-4 text-zinc-900 dark:text-zinc-100" />
+                    <span className="text-zinc-900 dark:text-zinc-100">Copied!</span>
                   </>
                 ) : (
                   <>

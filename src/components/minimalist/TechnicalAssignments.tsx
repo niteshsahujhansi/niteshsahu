@@ -91,24 +91,24 @@ export function TechnicalAssignments() {
                     href={item.kaggleUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 font-medium text-sky-600 hover:text-sky-700 dark:text-sky-400 dark:hover:text-sky-300 transition"
+                    className="inline-flex items-center gap-1.5 font-medium text-zinc-800 hover:text-zinc-950 dark:text-zinc-200 dark:hover:text-white transition"
                     title="View Kaggle Notebook"
                   >
-                    <KaggleIcon className="w-3.5 h-3.5 text-sky-500" />
+                    <KaggleIcon className="w-3.5 h-3.5 text-zinc-700 dark:text-zinc-300" />
                     <span>Kaggle</span>
-                    <ArrowUpRight className="w-3 h-3 text-sky-400" />
+                    <ArrowUpRight className="w-3 h-3 text-zinc-400" />
                   </a>
                 ) : item.youtubeUrl && item.youtubeUrl.startsWith("http") ? (
                   <a
                     href={item.youtubeUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 font-medium text-red-600 hover:text-red-700 dark:text-red-400 dark:hover:text-red-300 transition"
+                    className="inline-flex items-center gap-1.5 font-medium text-zinc-800 hover:text-zinc-950 dark:text-zinc-200 dark:hover:text-white transition"
                     title="Watch YouTube Walkthrough"
                   >
                     <YoutubeIcon className="w-3.5 h-3.5" />
                     <span>YouTube</span>
-                    <ArrowUpRight className="w-3 h-3 text-red-400" />
+                    <ArrowUpRight className="w-3 h-3 text-zinc-400" />
                   </a>
                 ) : (
                   <span
@@ -128,12 +128,12 @@ export function TechnicalAssignments() {
                     href={item.linkedinUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 font-medium text-blue-600 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300 transition"
+                    className="inline-flex items-center gap-1.5 font-medium text-zinc-800 hover:text-zinc-950 dark:text-zinc-200 dark:hover:text-white transition"
                     title="View LinkedIn Post"
                   >
                     <LinkedinIcon className="w-3.5 h-3.5" />
                     <span>LinkedIn</span>
-                    <ArrowUpRight className="w-3 h-3 text-blue-400" />
+                    <ArrowUpRight className="w-3 h-3 text-zinc-400" />
                   </a>
                 ) : (
                   <span

@@ -42,7 +42,7 @@ export function Experience() {
                       <Building2 className="w-3 h-3" />
                       {exp.company}
                     </span>
-                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400 border border-emerald-200/60 dark:border-emerald-800/40">
+                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-zinc-100 text-zinc-800 dark:bg-zinc-800 dark:text-zinc-200 border border-zinc-200/80 dark:border-zinc-700">
                       ~3 YOE
                     </span>
                   </div>
@@ -75,7 +75,7 @@ export function Experience() {
                 <ul className="space-y-3.5">
                   {exp.highlights.map((item, hIdx) => (
                     <li key={hIdx} className="flex items-start gap-3 text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed">
-                      <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
+                      <CheckCircle2 className="w-4 h-4 text-zinc-900 dark:text-zinc-100 shrink-0 mt-0.5" />
                       <div>
                         <strong className="font-semibold text-zinc-950 dark:text-zinc-100">
                           {item.hook}:{" "}

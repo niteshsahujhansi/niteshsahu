@@ -1,11 +1,11 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
-import { usePortfolio, ColorTheme, DesignVibe } from "@/context/PortfolioContext";
-import { X, Sun, Moon, Sparkles, Layout, Terminal } from "lucide-react";
+import { usePortfolio, DesignVibe } from "@/context/PortfolioContext";
+import { X, Sparkles, Layout, Terminal } from "lucide-react";
 
 export function SettingsModal() {
-  const { theme, setTheme, design, setDesign, isSettingsOpen, setIsSettingsOpen } =
+  const { design, setDesign, isSettingsOpen, setIsSettingsOpen } =
     usePortfolio();
   const modalRef = useRef<HTMLDivElement>(null);
 
@@ -74,7 +74,7 @@ export function SettingsModal() {
               Settings & Preferences
             </h3>
             <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
-              Customize theme mode and portfolio design vibe.
+              Customize portfolio design vibe and view mode.
             </p>
           </div>
           <button
@@ -84,39 +84,6 @@ export function SettingsModal() {
           >
             <X className="w-4 h-4" />
           </button>
-        </div>
-
-        {/* Theme Mode Section */}
-        <div className="py-4 border-b border-zinc-100 dark:border-zinc-800">
-          <label className="text-xs font-medium uppercase tracking-wider text-zinc-500 dark:text-zinc-400 block mb-2.5">
-            Appearance
-          </label>
-          <div className="grid grid-cols-2 gap-2">
-            <button
-              type="button"
-              onClick={() => setTheme("light")}
-              className={`flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs font-medium border transition ${
-                theme === "light"
-                  ? "border-zinc-900 bg-zinc-900 text-white dark:border-white dark:bg-white dark:text-zinc-900 shadow-xs"
-                  : "border-zinc-200 bg-zinc-50 text-zinc-700 hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-800/50 dark:text-zinc-300"
-              }`}
-            >
-              <Sun className="w-3.5 h-3.5" />
-              <span>Light Mode</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setTheme("dark")}
-              className={`flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs font-medium border transition ${
-                theme === "dark"
-                  ? "border-zinc-900 bg-zinc-900 text-white dark:border-white dark:bg-white dark:text-zinc-900 shadow-xs"
-                  : "border-zinc-200 bg-zinc-50 text-zinc-700 hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-800/50 dark:text-zinc-300"
-              }`}
-            >
-              <Moon className="w-3.5 h-3.5" />
-              <span>Dark Mode</span>
-            </button>
-          </div>
         </div>
 
         {/* Design Vibe Section */}

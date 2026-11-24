@@ -31,7 +31,7 @@ export function Navbar() {
           href="#"
           className="group flex items-center gap-2 text-sm font-semibold tracking-tight text-zinc-900 dark:text-zinc-100"
         >
-          <span className="flex h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+          <span className="flex h-2 w-2 rounded-full bg-zinc-900 dark:bg-zinc-100" />
           <span>Nitesh Sahu</span>
         </a>
 
@@ -61,7 +61,7 @@ export function Navbar() {
             {theme === "light" ? (
               <Moon className="w-4 h-4" />
             ) : (
-              <Sun className="w-4 h-4 text-amber-400" />
+              <Sun className="w-4 h-4 text-zinc-300" />
             )}
           </button>
 
