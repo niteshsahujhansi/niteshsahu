@@ -1,8 +1,9 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
+import Link from "next/link";
 import { usePortfolio, DesignVibe } from "@/context/PortfolioContext";
-import { X, Sparkles, Layout, Terminal } from "lucide-react";
+import { X, Sparkles, Layout, FlaskConical, ArrowUpRight } from "lucide-react";
 
 export function SettingsModal() {
   const { design, setDesign, isSettingsOpen, setIsSettingsOpen } =
@@ -29,28 +30,18 @@ export function SettingsModal() {
     title: string;
     description: string;
     icon: React.ElementType;
-    available: boolean;
   }[] = [
     {
       id: "minimalist",
       title: "Minimalist & Clean",
       description: "Crisp typography, high readability, refined white & black aesthetic.",
       icon: Layout,
-      available: true,
     },
     {
-      id: "bento",
-      title: "Modern Bento Grid",
-      description: "Modular card-based layout featuring rich metrics and tech cards.",
+      id: "custom-one",
+      title: "Custom One",
+      description: "Independent custom theme workspace built for design experimentation.",
       icon: Sparkles,
-      available: false,
-    },
-    {
-      id: "terminal",
-      title: "Dev Terminal",
-      description: "Monospace CLI aesthetic for terminal lovers.",
-      icon: Terminal,
-      available: false,
     },
   ];
 
@@ -99,14 +90,11 @@ export function SettingsModal() {
                 <button
                   key={opt.id}
                   type="button"
-                  disabled={!opt.available}
-                  onClick={() => opt.available && setDesign(opt.id)}
-                  className={`w-full text-left p-3 rounded-xl border transition flex items-start gap-3 ${
+                  onClick={() => setDesign(opt.id)}
+                  className={`w-full text-left p-3 rounded-xl border transition flex items-start gap-3 cursor-pointer ${
                     isSelected
                       ? "border-zinc-900 bg-zinc-50 dark:border-zinc-100 dark:bg-zinc-800/60"
-                      : opt.available
-                      ? "border-zinc-200 hover:border-zinc-300 dark:border-zinc-800 dark:hover:border-zinc-700"
-                      : "border-zinc-200/50 opacity-50 cursor-not-allowed dark:border-zinc-800/40"
+                      : "border-zinc-200 hover:border-zinc-300 dark:border-zinc-800 dark:hover:border-zinc-700"
                   }`}
                 >
                   <div
@@ -123,15 +111,11 @@ export function SettingsModal() {
                       <span className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">
                         {opt.title}
                       </span>
-                      {isSelected ? (
+                      {isSelected && (
                         <span className="text-[10px] font-medium tracking-wide uppercase px-2 py-0.5 rounded-full bg-zinc-900 text-white dark:bg-white dark:text-zinc-900">
                           Active
                         </span>
-                      ) : !opt.available ? (
-                        <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-zinc-100 text-zinc-500 dark:bg-zinc-800 dark:text-zinc-400">
-                          Next up
-                        </span>
-                      ) : null}
+                      )}
                     </div>
                     <p className="text-[11px] text-zinc-500 dark:text-zinc-400 mt-0.5">
                       {opt.description}
@@ -143,10 +127,21 @@ export function SettingsModal() {
           </div>
         </div>
 
-        {/* Footer info */}
-        <p className="mt-4 text-[11px] text-center text-zinc-400 dark:text-zinc-500">
-          Preferences are automatically saved to your browser.
-        </p>
+        {/* Subtle Experimental Playground Link & Footer Info */}
+        <div className="mt-4 pt-3 border-t border-zinc-100 dark:border-zinc-800 flex items-center justify-between gap-2">
+          <p className="text-[11px] text-zinc-400 dark:text-zinc-500">
+            Preferences saved to your browser.
+          </p>
+          <Link
+            href="/playground"
+            onClick={() => setIsSettingsOpen(false)}
+            className="inline-flex items-center gap-1 text-[11px] font-medium text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100 transition"
+          >
+            <FlaskConical className="w-3 h-3" />
+            <span>UI Playground</span>
+            <ArrowUpRight className="w-3 h-3" />
+          </Link>
+        </div>
       </div>
     </div>
   );
