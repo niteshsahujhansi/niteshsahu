@@ -18,6 +18,7 @@ import { ContactEarthExperience } from "@/components/playground/experiences/Cont
 import { EarthMoonExperience } from "@/components/playground/experiences/EarthMoonExperience";
 import { CarGameExperience } from "@/components/playground/experiences/CarGameExperience";
 import { RamenShopExperience } from "@/components/playground/experiences/RamenShopExperience";
+import { HarnessCubesExperience } from "@/components/playground/experiences/HarnessCubesExperience";
 import "@/components/playground/backgrounds/backgrounds.css";
 import {
   BACKGROUND_EXPERIMENTS,
@@ -83,7 +84,8 @@ type PlaygroundSection =
   | "contact-earth"
   | "earth-moon"
   | "car-game"
-  | "ramen-shop";
+  | "ramen-shop"
+  | "harness-cubes";
 type CardSurfaceMode = "solid" | "frosted" | "ultra-clear" | "transparent";
 
 const CARD_SURFACE_CLASSES: Record<CardSurfaceMode, string> = {
@@ -106,7 +108,7 @@ const CARD_SURFACE_LABELS: Record<CardSurfaceMode, string> = {
 
 export function PlaygroundView() {
   const { theme, setTheme, setIsSettingsOpen } = usePortfolio();
-  const [labSection, setLabSection] = useState<PlaygroundSection>("ramen-shop");
+  const [labSection, setLabSection] = useState<PlaygroundSection>("harness-cubes");
   const [activeExp, setActiveExp] =
     useState<BackgroundExperimentId>("liquid-blobs");
   const [showOverlay, setShowOverlay] = useState(true);
@@ -438,6 +440,17 @@ export function PlaygroundView() {
                 >
                   Ramen Shop
                 </button>
+                <button
+                  type="button"
+                  onClick={() => setLabSection("harness-cubes")}
+                  className={`px-2.5 py-1 rounded-md text-xs font-medium transition cursor-pointer ${
+                    labSection === "harness-cubes"
+                      ? "bg-white text-zinc-950 shadow-xs dark:bg-zinc-800 dark:text-white"
+                      : "text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-100"
+                  }`}
+                >
+                  Harness Cubes
+                </button>
               </div>
             </div>
           </div>
@@ -535,6 +548,8 @@ export function PlaygroundView() {
         <CarGameExperience />
       ) : labSection === "ramen-shop" ? (
         <RamenShopExperience />
+      ) : labSection === "harness-cubes" ? (
+        <HarnessCubesExperience />
       ) : (
         <>
           {/* Main Readability Test Area (pointer-events-none lets 3D OrbitControls / canvas clicks pass through open areas) */}
