@@ -21,9 +21,9 @@ export function Footer() {
 
   return (
     <footer id="contact" className="mt-16 border-t border-zinc-200/80 dark:border-zinc-800/80 bg-zinc-50/50 dark:bg-zinc-950/50 transition-colors">
-      <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-16">
+      <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
         {/* Contact Section Card */}
-        <div className="rounded-3xl border border-zinc-200 bg-white p-8 sm:p-10 dark:border-zinc-800 dark:bg-zinc-900/60 shadow-xs space-y-8">
+        <div className="rounded-3xl border border-zinc-200 bg-white p-5 sm:p-10 dark:border-zinc-800 dark:bg-zinc-900/60 shadow-xs space-y-8">
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6 pb-8 border-b border-zinc-100 dark:border-zinc-800">
             <div className="space-y-2">
               <span className="text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
@@ -68,15 +68,15 @@ export function Footer() {
           </div>
 
           {/* Contact Details Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2 text-xs">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2 text-xs">
             {/* Email */}
-            <div className="space-y-1">
+            <div className="space-y-1 min-w-0">
               <span className="text-zinc-400 dark:text-zinc-500 font-medium uppercase tracking-wider text-[10px]">
                 Email Address
               </span>
-              <div className="flex items-center gap-2 font-medium text-zinc-900 dark:text-zinc-100">
-                <Mail className="w-3.5 h-3.5 text-zinc-400" />
-                <a href={`mailto:${personal.email}`} className="hover:underline truncate">
+              <div className="flex items-center gap-2 font-medium text-zinc-900 dark:text-zinc-100 min-w-0">
+                <Mail className="w-3.5 h-3.5 shrink-0 text-zinc-400" />
+                <a href={`mailto:${personal.email}`} className="hover:underline truncate min-w-0">
                   {personal.email}
                 </a>
               </div>
@@ -88,7 +88,7 @@ export function Footer() {
                 Direct Contact
               </span>
               <div className="flex items-center gap-2 font-medium text-zinc-900 dark:text-zinc-100">
-                <Phone className="w-3.5 h-3.5 text-zinc-400" />
+                <Phone className="w-3.5 h-3.5 shrink-0 text-zinc-400" />
                 <a href={`tel:${personal.phone}`} className="hover:underline">
                   {personal.phone}
                 </a>
@@ -101,7 +101,7 @@ export function Footer() {
                 Location
               </span>
               <div className="flex items-center gap-2 font-medium text-zinc-900 dark:text-zinc-100">
-                <MapPin className="w-3.5 h-3.5 text-zinc-400" />
+                <MapPin className="w-3.5 h-3.5 shrink-0 text-zinc-400" />
                 <span>{personal.location}</span>
               </div>
             </div>
@@ -109,14 +109,14 @@ export function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="mt-12 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500 dark:text-zinc-400">
+        <div className="mt-10 sm:mt-12 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500 dark:text-zinc-400">
           <div className="flex items-center gap-3">
             <span>© 2026 {personal.name}</span>
-            <span>•</span>
+            <span className="hidden sm:inline">•</span>
             <span className="hidden sm:inline">Built with Next.js & Tailwind CSS</span>
           </div>
 
-          <div className="flex items-center gap-4">
+          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
             <a
               href={personal.github}
               target="_blank"
@@ -146,9 +146,10 @@ export function Footer() {
             </a>
 
             <button
+              type="button"
               onClick={scrollToTop}
               aria-label="Back to top"
-              className="p-1.5 rounded-lg border border-zinc-200 hover:bg-zinc-100 dark:border-zinc-800 dark:hover:bg-zinc-800 transition ml-2"
+              className="p-2 sm:p-1.5 rounded-lg border border-zinc-200 hover:bg-zinc-100 dark:border-zinc-800 dark:hover:bg-zinc-800 transition sm:ml-2"
             >
               <ArrowUp className="w-3.5 h-3.5" />
             </button>

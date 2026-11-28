@@ -51,15 +51,15 @@ export function Hero() {
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-zinc-950 dark:text-white">
             {personal.name}
           </h1>
-          <p className="text-xl sm:text-2xl font-medium text-zinc-600 dark:text-zinc-300">
+          <p className="flex flex-col gap-0.5 sm:block text-lg sm:text-2xl font-medium text-zinc-600 dark:text-zinc-300">
             <span>Backend Engineer</span>
             <span
-              className="inline-block mx-3 h-2 w-2 rounded-full bg-zinc-400 dark:bg-zinc-600 align-middle -translate-y-[2px] select-none"
+              className="hidden sm:inline-block mx-3 h-2 w-2 rounded-full bg-zinc-400 dark:bg-zinc-600 align-middle -translate-y-[2px] select-none"
               aria-hidden="true"
             />
             <span>Python Developer</span>
             <span
-              className="inline-block mx-3 h-2 w-2 rounded-full bg-zinc-400 dark:bg-zinc-600 align-middle -translate-y-[2px] select-none"
+              className="hidden sm:inline-block mx-3 h-2 w-2 rounded-full bg-zinc-400 dark:bg-zinc-600 align-middle -translate-y-[2px] select-none"
               aria-hidden="true"
             />
             <span>AI Engineer</span>
@@ -125,13 +125,13 @@ export function Hero() {
               return (
                 <div
                   key={idx}
-                  className="rounded-2xl border border-zinc-200/90 bg-white p-4 sm:p-5 dark:border-zinc-800/90 dark:bg-zinc-900/40 transition hover:border-zinc-300 dark:hover:border-zinc-700 shadow-xs"
+                  className="rounded-2xl border border-zinc-200/90 bg-white p-3.5 sm:p-5 dark:border-zinc-800/90 dark:bg-zinc-900/40 transition hover:border-zinc-300 dark:hover:border-zinc-700 shadow-xs"
                 >
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="text-lg sm:text-xl font-bold tracking-tight text-zinc-950 dark:text-zinc-100">
+                  <div className="flex items-center justify-between gap-2 mb-2">
+                    <span className="text-base sm:text-xl font-bold tracking-tight text-zinc-950 dark:text-zinc-100 min-w-0">
                       {metric.value}
                     </span>
-                    <Icon className="w-4 h-4 text-zinc-400 dark:text-zinc-500" />
+                    <Icon className="w-4 h-4 shrink-0 text-zinc-400 dark:text-zinc-500" />
                   </div>
                   <div className="text-xs font-semibold text-zinc-800 dark:text-zinc-200">
                     {metric.label}

@@ -26,10 +26,10 @@ export function OpenSource() {
         {/* 2 Symmetrical Separate Boxes */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch">
           {/* Box 1: Commits Stat Card */}
-          <div className="rounded-2xl border border-zinc-200/90 bg-white p-6 dark:border-zinc-800 dark:bg-zinc-900/40 shadow-xs flex flex-col justify-between h-full">
+          <div className="rounded-2xl border border-zinc-200/90 bg-white p-5 sm:p-6 dark:border-zinc-800 dark:bg-zinc-900/40 shadow-xs flex flex-col justify-between h-full">
             <div>
               {/* Symmetrical Eyebrow Row */}
-              <div className="flex items-center justify-between gap-2 pb-3 mb-4 border-b border-zinc-100 dark:border-zinc-800">
+              <div className="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-zinc-100 dark:border-zinc-800">
                 <div className="flex items-center gap-2">
                   <GithubIcon className="w-4 h-4 text-zinc-700 dark:text-zinc-300" />
                   <span className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">
@@ -70,24 +70,24 @@ export function OpenSource() {
           </div>
 
           {/* Box 2: DeepFace Contribution Card */}
-          <div className="md:col-span-2 rounded-2xl border border-zinc-200/90 bg-white p-6 dark:border-zinc-800 dark:bg-zinc-900/40 shadow-xs flex flex-col justify-between h-full">
+          <div className="md:col-span-2 rounded-2xl border border-zinc-200/90 bg-white p-5 sm:p-6 dark:border-zinc-800 dark:bg-zinc-900/40 shadow-xs flex flex-col justify-between h-full">
             <div>
               {/* Symmetrical Eyebrow Row */}
-              <div className="flex items-center justify-between gap-2 pb-3 mb-4 border-b border-zinc-100 dark:border-zinc-800">
+              <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 pb-3 mb-4 border-b border-zinc-100 dark:border-zinc-800">
                 <div className="flex items-center gap-2">
-                  <GitMerge className="w-4 h-4 text-zinc-700 dark:text-zinc-300" />
+                  <GitMerge className="w-4 h-4 shrink-0 text-zinc-700 dark:text-zinc-300" />
                   <span className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">
                     Open Source Contribution
                   </span>
                 </div>
-                <span className="text-xs text-zinc-400 dark:text-zinc-500 font-mono">
+                <span className="text-[11px] sm:text-xs text-zinc-400 dark:text-zinc-500 font-mono">
                   23.7K+ Stars · Face Recognition Framework
                 </span>
               </div>
 
               {/* Main Body */}
               <div className="space-y-1.5">
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
                   <span className="text-sm sm:text-base font-bold text-zinc-950 dark:text-zinc-100">
                     {contrib.repo}
                   </span>
@@ -104,7 +104,7 @@ export function OpenSource() {
             </div>
 
             {/* Symmetrical Footer Row */}
-            <div className="pt-4 mt-auto border-t border-zinc-200/60 dark:border-zinc-800 flex flex-wrap items-center gap-3 text-xs">
+            <div className="pt-4 mt-auto border-t border-zinc-200/60 dark:border-zinc-800 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs">
               <a
                 href={contrib.prUrl}
                 target="_blank"
@@ -115,7 +115,7 @@ export function OpenSource() {
                 <ArrowUpRight className="w-3.5 h-3.5" />
               </a>
 
-              <span className="text-zinc-300 dark:text-zinc-700">•</span>
+              <span className="hidden sm:inline text-zinc-300 dark:text-zinc-700">•</span>
 
               {contrib.issueUrl && (
                 <>
@@ -128,7 +128,7 @@ export function OpenSource() {
                     <span>Issue #1506</span>
                     <ArrowUpRight className="w-3.5 h-3.5" />
                   </a>
-                  <span className="text-zinc-300 dark:text-zinc-700">•</span>
+                  <span className="hidden sm:inline text-zinc-300 dark:text-zinc-700">•</span>
                 </>
               )}
 

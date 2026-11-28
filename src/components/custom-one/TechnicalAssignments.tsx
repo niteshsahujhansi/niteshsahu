@@ -59,7 +59,7 @@ export function TechnicalAssignments() {
               </div>
 
               {/* Right Column: Symmetrical Action Links & Placeholders */}
-              <div className="flex flex-wrap items-center gap-3 shrink-0 self-start md:self-center text-xs pt-2 md:pt-0 border-t md:border-t-0 border-zinc-100 dark:border-zinc-800">
+              <div className="flex flex-wrap items-center gap-3 w-full md:w-auto shrink-0 self-start md:self-center text-xs pt-3 md:pt-0 border-t md:border-t-0 border-zinc-100 dark:border-zinc-800">
                 {/* GitHub */}
                 {item.githubUrl ? (
                   <a

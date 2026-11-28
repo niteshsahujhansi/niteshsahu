@@ -24,19 +24,19 @@ export function Hackathon() {
         </div>
 
         {/* Spotlight Card */}
-        <div className="rounded-2xl border border-zinc-200/90 bg-white p-6 sm:p-7 dark:border-zinc-800 dark:bg-zinc-900/40 shadow-xs space-y-4">
+        <div className="rounded-2xl border border-zinc-200/90 bg-white p-5 sm:p-7 dark:border-zinc-800 dark:bg-zinc-900/40 shadow-xs space-y-4">
           {/* Top Eyebrow / Meta Row */}
-          <div className="flex flex-wrap items-center justify-between gap-3 pb-3.5 border-b border-zinc-100 dark:border-zinc-800/80">
-            <div className="flex flex-wrap items-center gap-2 text-xs">
+          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 pb-3.5 border-b border-zinc-100 dark:border-zinc-800/80">
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs">
               <span className="font-semibold text-zinc-900 dark:text-zinc-100 flex items-center gap-1.5">
-                <Trophy className="w-4 h-4 text-zinc-700 dark:text-zinc-300" />
+                <Trophy className="w-4 h-4 shrink-0 text-zinc-700 dark:text-zinc-300" />
                 <span>{item.event}</span>
               </span>
-              <span className="text-zinc-300 dark:text-zinc-700">•</span>
+              <span className="hidden sm:inline text-zinc-300 dark:text-zinc-700">•</span>
               <span className="text-zinc-600 dark:text-zinc-400">
                 {item.organizer}
               </span>
-              <span className="text-zinc-300 dark:text-zinc-700">•</span>
+              <span className="hidden sm:inline text-zinc-300 dark:text-zinc-700">•</span>
               <span className="text-zinc-500 dark:text-zinc-400">
                 {item.partners}
               </span>
@@ -50,11 +50,11 @@ export function Hackathon() {
           {/* Project Details */}
           <div className="space-y-3">
             <div className="space-y-2">
-              <div className="flex flex-wrap items-baseline gap-2">
+              <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-baseline gap-0.5 sm:gap-2">
                 <h3 className="text-lg font-bold text-zinc-950 dark:text-zinc-100">
                   {item.projectTitle}
                 </h3>
-                <span className="text-xs text-zinc-300 dark:text-zinc-700">•</span>
+                <span className="hidden sm:inline text-xs text-zinc-300 dark:text-zinc-700">•</span>
                 <span className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
                   {item.projectSubtitle}
                 </span>
@@ -80,59 +80,26 @@ export function Hackathon() {
               </div>
             </div>
 
-            {/* 3-Column Feature Points Grid (4 rows per column) */}
+            {/* 3-Column Feature Points Grid (4 rows per column on desktop, balanced 2-col on tablet, 1-col on mobile) */}
             {item.featurePoints && item.featurePoints.length > 0 && (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-2.5 pt-1">
-                {/* Column 1: Access & Roles (4 items) */}
-                <div className="space-y-2">
-                  {item.featurePoints.slice(0, 4).map((point, idx) => (
-                    <div
-                      key={idx}
-                      className="flex items-start gap-2 text-xs sm:text-[13px] text-zinc-600 dark:text-zinc-400"
-                    >
-                      <span className="text-zinc-400 dark:text-zinc-500 font-bold select-none leading-none pt-0.5">
-                        •
-                      </span>
-                      <span className="leading-snug">{point}</span>
-                    </div>
-                  ))}
-                </div>
-
-                {/* Column 2: Ecosystem & Routines (4 items) */}
-                <div className="space-y-2">
-                  {item.featurePoints.slice(4, 8).map((point, idx) => (
-                    <div
-                      key={idx}
-                      className="flex items-start gap-2 text-xs sm:text-[13px] text-zinc-600 dark:text-zinc-400"
-                    >
-                      <span className="text-zinc-400 dark:text-zinc-500 font-bold select-none leading-none pt-0.5">
-                        •
-                      </span>
-                      <span className="leading-snug">{point}</span>
-                    </div>
-                  ))}
-                </div>
-
-                {/* Column 3: Intelligence & Safety (4 items) */}
-                <div className="space-y-2">
-                  {item.featurePoints.slice(8, 12).map((point, idx) => (
-                    <div
-                      key={idx}
-                      className="flex items-start gap-2 text-xs sm:text-[13px] text-zinc-600 dark:text-zinc-400"
-                    >
-                      <span className="text-zinc-400 dark:text-zinc-500 font-bold select-none leading-none pt-0.5">
-                        •
-                      </span>
-                      <span className="leading-snug">{point}</span>
-                    </div>
-                  ))}
-                </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 lg:grid-flow-col lg:grid-rows-4 gap-x-6 gap-y-2 pt-1">
+                {item.featurePoints.slice(0, 12).map((point, idx) => (
+                  <div
+                    key={idx}
+                    className="flex items-start gap-2 text-xs sm:text-[13px] text-zinc-600 dark:text-zinc-400"
+                  >
+                    <span className="text-zinc-400 dark:text-zinc-500 font-bold select-none leading-none pt-0.5">
+                      •
+                    </span>
+                    <span className="leading-snug">{point}</span>
+                  </div>
+                ))}
               </div>
             )}
           </div>
 
           {/* Symmetrical Action Links */}
-          <div className="pt-4 border-t border-zinc-200/60 dark:border-zinc-800 flex flex-wrap items-center gap-4 text-xs">
+          <div className="pt-4 border-t border-zinc-200/60 dark:border-zinc-800 flex flex-wrap items-center gap-x-4 gap-y-2.5 text-xs">
             <a
               href={item.liveUrl}
               target="_blank"
@@ -143,7 +110,7 @@ export function Hackathon() {
               <ArrowUpRight className="w-3.5 h-3.5" />
             </a>
 
-            <span className="text-zinc-300 dark:text-zinc-700">•</span>
+            <span className="hidden sm:inline text-zinc-300 dark:text-zinc-700">•</span>
 
             <a
               href={item.githubUrl}
@@ -158,7 +125,7 @@ export function Hackathon() {
 
             {item.apiUrl && (
               <>
-                <span className="text-zinc-300 dark:text-zinc-700">•</span>
+                <span className="hidden sm:inline text-zinc-300 dark:text-zinc-700">•</span>
                 <a
                   href={item.apiUrl}
                   target="_blank"
@@ -173,7 +140,7 @@ export function Hackathon() {
 
             {item.certificateUrl && (
               <>
-                <span className="text-zinc-300 dark:text-zinc-700">•</span>
+                <span className="hidden sm:inline text-zinc-300 dark:text-zinc-700">•</span>
                 <a
                   href={item.certificateUrl}
                   target="_blank"

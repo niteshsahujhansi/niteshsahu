@@ -29,7 +29,7 @@ export function Experience() {
           {experiences.map((exp, idx) => (
             <div
               key={idx}
-              className="rounded-2xl border border-zinc-200/90 bg-white p-6 sm:p-8 dark:border-zinc-800 dark:bg-zinc-900/40 shadow-xs"
+              className="rounded-2xl border border-zinc-200/90 bg-white p-5 sm:p-8 dark:border-zinc-800 dark:bg-zinc-900/40 shadow-xs"
             >
               {/* Card Header */}
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 border-b border-zinc-100 dark:border-zinc-800">
@@ -46,12 +46,12 @@ export function Experience() {
                       ~3 YOE
                     </span>
                   </div>
-                  <div className="flex flex-wrap items-center gap-4 text-xs text-zinc-500 dark:text-zinc-400 pt-1">
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-zinc-500 dark:text-zinc-400 pt-1">
                     <span className="flex items-center gap-1">
                       <Calendar className="w-3.5 h-3.5" />
                       {exp.period}
                     </span>
-                    <span>•</span>
+                    <span className="hidden sm:inline">•</span>
                     <span className="flex items-center gap-1">
                       <MapPin className="w-3.5 h-3.5" />
                       {exp.location}

@@ -33,11 +33,11 @@ export function Projects() {
           {featuredProjects.map((project) => (
             <div
               key={project.id}
-              className="group relative flex flex-col justify-between rounded-2xl border border-zinc-200/90 bg-white p-6 sm:p-7 dark:border-zinc-800 dark:bg-zinc-900/40 shadow-xs hover:border-zinc-300 dark:hover:border-zinc-700 transition"
+              className="group relative flex flex-col justify-between rounded-2xl border border-zinc-200/90 bg-white p-5 sm:p-7 dark:border-zinc-800 dark:bg-zinc-900/40 shadow-xs hover:border-zinc-300 dark:hover:border-zinc-700 transition"
             >
               <div>
                 {/* Header Tag & Status */}
-                <div className="flex items-center justify-between gap-2 mb-3">
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                   <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold uppercase tracking-wider bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900">
                     <Sparkles className="w-3 h-3" />
                     Flagship
@@ -76,7 +76,7 @@ export function Projects() {
                 </div>
 
                 {/* Placeholder action links */}
-                <div className="flex items-center gap-3 pt-1">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-2 pt-1">
                   {project.githubUrl ? (
                     <a
                       href={project.githubUrl}
@@ -94,7 +94,7 @@ export function Projects() {
                     </span>
                   )}
 
-                  <span className="text-zinc-300 dark:text-zinc-700">•</span>
+                  <span className="hidden sm:inline text-zinc-300 dark:text-zinc-700">•</span>
 
                   {project.liveUrl ? (
                     <a

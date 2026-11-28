@@ -56,12 +56,18 @@ export function SettingsModal() {
       {/* Modal Dialog */}
       <div
         ref={modalRef}
-        className="relative w-full max-w-md rounded-2xl border border-zinc-200 bg-white p-6 shadow-xl dark:border-zinc-800 dark:bg-zinc-900 transition-all z-10"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="settings-modal-title"
+        className="relative w-full max-w-md max-h-[90dvh] overflow-y-auto rounded-2xl border border-zinc-200 bg-white p-5 sm:p-6 shadow-xl dark:border-zinc-800 dark:bg-zinc-900 transition-all z-10"
       >
         {/* Header */}
         <div className="flex items-center justify-between pb-4 border-b border-zinc-100 dark:border-zinc-800">
           <div>
-            <h3 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">
+            <h3
+              id="settings-modal-title"
+              className="text-base font-semibold text-zinc-900 dark:text-zinc-100"
+            >
               Settings & Preferences
             </h3>
             <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
