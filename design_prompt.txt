@@ -1,0 +1,275 @@
+IMPORTANT DESIGN INSTRUCTION:
+
+Think like an award-winning Awwwards creative developer, not a typical website generator.
+
+Do not produce a generic portfolio with a centered heading, basic cards, and predictable section layouts.
+
+Focus on:
+
+An unforgettable first impression.
+Strong typography and visual storytelling.
+Beautiful spacing and composition.
+Unique section transitions.
+Creative but purposeful animations.
+Consistent design language.
+Premium details in every component.
+Exceptional mobile responsiveness.
+
+Make every section feel intentionally art-directed.
+
+Use your design judgment to make creative decisions, but prioritize usability, performance, accessibility, and maintainability.
+
+Build a complete, polished, production-ready experience rather than just a visual mockup.
+
+ROLE: Principal UI Designer & Design Systems Architect
+Act as an award-winning UI/UX designer, creative director, visual design specialist, and frontend design systems architect.
+
+Your task is to create a sophisticated MULTI-THEME VISUAL DESIGN SYSTEM for an existing Full Stack Developer portfolio website.
+
+IMPORTANT: This task is exclusively about UI DESIGN and VISUAL EXPERIENCE.
+
+Do not redesign, restructure, rename, remove, or invent website sections, content, or page architecture.
+
+Preserve the existing website structure, content, functionality, routing, and component hierarchy.
+
+Your responsibility is to transform the visual appearance of the existing interface through multiple independent design themes.
+
+3. Visual & Interaction Requirements
+Implement:
+
+Fully responsive design.
+Mobile-first layouts.
+Smooth scrolling.
+Scroll-triggered reveal animations.
+Interactive project cards.
+Custom cursor where appropriate.
+Magnetic button interactions where appropriate.
+Animated navigation.
+Subtle parallax effects.
+Page loading transitions.
+Accessible focus states.
+Reduced-motion support.
+Animations must feel smooth, intentional, and professional. Do not sacrifice performance for visual effects.
+
+
+FINAL DESIGN GOAL
+Create a portfolio that immediately communicates:
+
+"I am a creative, detail-oriented Full Stack Developer who builds beautiful, scalable, high-performance digital experiences."
+
+The final result should feel premium, memorable, technically impressive, visually balanced, and professionally crafted.
+
+Do not settle for a basic portfolio. Aim for an award-winning digital experience.
+
+2. Essential AI agent skills
+These are the capabilities you should ask your AI agent to use.
+
+Skill
+
+Purpose
+
+UI/UX Design
+
+Professional visual design and usability
+
+Frontend Development
+
+React, Next.js, component architecture
+
+Responsive Web Design
+
+Mobile, tablet, desktop
+
+Creative Development
+
+Interactive, experimental web experiences
+
+Animation & Motion Design
+
+Smooth transitions and scroll animations
+
+Tailwind CSS
+
+Modern styling and design systems
+
+TypeScript
+
+Maintainable, type-safe code
+
+Accessibility (WCAG)
+
+Inclusive user experience
+
+SEO Optimization
+
+Search visibility and metadata
+
+Web Performance
+
+Core Web Vitals and optimization
+
+Full Stack Development
+
+Frontend, backend, APIs, databases
+
+Design Systems
+
+Consistent reusable components
+
+Visual design
+Premium Minimalism
+Modern Editorial
+Dark Aesthetic
+Neo-Brutalism
+Bento Grid
+Glassmorphism
+Soft Gradients
+Ambient Lighting
+Swiss Design
+Asymmetric Layout
+Visual Hierarchy
+Whitespace
+Typography Driven
+High Contrast
+Animation and interaction
+Micro-interactions
+Scroll Reveal
+Parallax Scrolling
+Magnetic Buttons
+Smooth Scrolling
+Hover Animations
+Staggered Animations
+Page Transitions
+Custom Cursor
+Spring Physics
+Text Reveal
+Motion Design
+Interactive Elements
+Layout and user experience
+Responsive First
+Mobile First
+Intuitive Navigation
+Card-Based Layout
+Bento Architecture
+Sticky Navigation
+Progressive Disclosure
+Content Hierarchy
+Accessibility
+Conversion Focused
+User-Centric Design
+
+
+3. DARK AND LIGHT MODE
+Every theme must support properly designed dark and light appearances.
+
+Do not implement dark mode by simply inverting colors.
+
+Design each appearance intentionally.
+
+LIGHT MODE:
+
+Appropriate surface contrast.
+Carefully selected backgrounds.
+Readable text colors.
+Subtle borders.
+Balanced shadows.
+Appropriate accent colors.
+DARK MODE:
+
+Sophisticated dark surfaces.
+Proper text contrast.
+Carefully controlled highlights.
+Appropriate elevation.
+Subtle ambient lighting where suitable.
+Avoid excessive pure-black surfaces.
+Dark and light modes must retain the same theme identity.
+
+4. VISUAL DESIGN QUALITY
+Aim for premium, polished, award-winning interface design.
+
+Pay attention to:
+
+Pixel-level visual consistency.
+Excellent typography.
+Strong visual hierarchy.
+Balanced compositions.
+Precise alignment.
+Consistent spacing.
+Sophisticated color relationships.
+Beautiful component proportions.
+Subtle visual details.
+High-quality interactive states.
+Avoid generic AI-generated website aesthetics.
+
+Do not overuse gradients, glow effects, blur, shadows, borders, or decorative elements.
+
+Use visual effects only when they support the selected theme.
+
+5. INTERACTION DESIGN
+Design consistent, polished interaction states for existing components.
+
+Include:
+
+Elegant hover feedback.
+Smooth focus transitions.
+Clear active states.
+Press and click feedback.
+Sophisticated button interactions.
+Subtle card interactions.
+Navigation feedback.
+Smooth theme transitions.
+All interactions should feel intentional, responsive, and professional.
+
+6. MOTION DESIGN
+Each theme should have its own motion personality.
+
+Examples:
+
+Modern: Subtle, smooth, refined transitions.
+
+Futuristic: Digital transitions, glowing highlights, animated interface details.
+
+Editorial: Slow, elegant, understated movement.
+
+Glassmorphism: Soft transitions, layered depth, subtle floating effects.
+
+Neo-Brutalism: Sharp, responsive, energetic interactions.
+
+Minimalist: Minimal movement and restrained transitions.
+
+Neumorphism: Soft tactile interaction feedback.
+
+Creative Gradient: Fluid, expressive transitions and color movement.
+
+Respect prefers-reduced-motion.
+
+7. DESIGN SYSTEM IMPLEMENTATION
+Build a scalable theme architecture.
+
+Use centralized design tokens and reusable CSS variables.
+
+Separate:
+
+Theme identity.
+Appearance mode.
+Typography tokens.
+Color tokens.
+Surface tokens.
+Component tokens.
+Motion tokens.
+Theme selection and appearance selection must work independently.
+
+Example architecture:
+
+theme = modern | futuristic | editorial | glass | brutalist | minimalist | neumorphism | gradient
+
+mode = light | dark
+
+Avoid scattered hardcoded colors and theme-specific styling throughout components.
+
+Every existing component should automatically adapt to the selected theme.
+
+
+The final result should feel like eight individually art-directed portfolio experiences sharing the same underlying content and functionality.
+Prioritize design quality, visual consistency, theme independence, usability, and implementation quality.
+

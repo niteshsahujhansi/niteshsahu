@@ -1,0 +1,122 @@
+/* Progressive enhancement for oklab gradient interpolation */
+:root {
+  --in-oklab: ;
+}
+
+@supports (background: linear-gradient(in oklab, white, black)) {
+  :root {
+    --in-oklab: in oklab;
+  }
+}
+
+/* Celestial Starfield & Star Chart backdrops */
+.bg-exp-starfield-shell {
+  --star-sky-base: #faf9f6;
+  --star-sky-zenith: rgba(71, 85, 105, 0.065);
+  --star-sky-nebula-a: rgba(99, 102, 241, 0.045);
+  --star-sky-nebula-b: rgba(14, 165, 233, 0.035);
+  background-color: var(--star-sky-base);
+  background-image: radial-gradient(
+    ellipse 90% 65% at 50% 10% var(--in-oklab),
+    var(--star-sky-zenith),
+    transparent 72%
+  );
+}
+
+.dark .bg-exp-starfield-shell {
+  --star-sky-base: #080a10;
+  --star-sky-zenith: rgba(30, 41, 59, 0.42);
+  --star-sky-nebula-a: rgba(99, 102, 241, 0.11);
+  --star-sky-nebula-b: rgba(56, 189, 248, 0.08);
+  background-color: var(--star-sky-base);
+  background-image: radial-gradient(
+    ellipse 95% 70% at 50% 0% var(--in-oklab),
+    var(--star-sky-zenith),
+    transparent 74%
+  );
+}
+
+.bg-exp-starfield-nebula {
+  background-image:
+    radial-gradient(
+      ellipse 52% 42% at 22% 28% var(--in-oklab),
+      var(--star-sky-nebula-a),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 48% 38% at 78% 64% var(--in-oklab),
+      var(--star-sky-nebula-b),
+      transparent 72%
+    );
+}
+
+/* Feathered borderless radial scrim behind hero copy for effortless readability */
+.playground-hero-scrim {
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 88% 82% at 38% 50% var(--in-oklab),
+    rgba(250, 249, 246, 0.9) 0%,
+    rgba(250, 249, 246, 0.72) 52%,
+    rgba(250, 249, 246, 0.25) 78%,
+    transparent 100%
+  );
+  backdrop-filter: blur(2.5px);
+  -webkit-mask-image: radial-gradient(
+    ellipse 92% 88% at 38% 50%,
+    #000 45%,
+    rgba(0, 0, 0, 0.55) 75%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 92% 88% at 38% 50%,
+    #000 45%,
+    rgba(0, 0, 0, 0.55) 75%,
+    transparent 100%
+  );
+}
+
+.dark .playground-hero-scrim {
+  background: radial-gradient(
+    ellipse 88% 82% at 38% 50% var(--in-oklab),
+    rgba(5, 6, 10, 0.84) 0%,
+    rgba(5, 6, 10, 0.64) 52%,
+    rgba(5, 6, 10, 0.22) 78%,
+    transparent 100%
+  );
+}
+
+/* Feathered radial scrim behind card text blocks (keeps cards open while text stays crisp) */
+.playground-card-text-scrim {
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 94% 88% at 46% 50% var(--in-oklab),
+    rgba(250, 249, 246, 0.9) 0%,
+    rgba(250, 249, 246, 0.72) 56%,
+    rgba(250, 249, 246, 0.22) 82%,
+    transparent 100%
+  );
+  backdrop-filter: blur(2.5px);
+  -webkit-mask-image: radial-gradient(
+    ellipse 96% 92% at 46% 50%,
+    #000 48%,
+    rgba(0, 0, 0, 0.55) 78%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 96% 92% at 46% 50%,
+    #000 48%,
+    rgba(0, 0, 0, 0.55) 78%,
+    transparent 100%
+  );
+}
+
+.dark .playground-card-text-scrim {
+  background: radial-gradient(
+    ellipse 94% 88% at 46% 50% var(--in-oklab),
+    rgba(5, 6, 10, 0.86) 0%,
+    rgba(5, 6, 10, 0.65) 56%,
+    rgba(5, 6, 10, 0.22) 82%,
+    transparent 100%
+  );
+}
+
