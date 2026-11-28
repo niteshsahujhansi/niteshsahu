@@ -44,3 +44,18 @@ body {
   background-color: #fafafa;
   color: #18181b;
 }
+
+@keyframes ns-caret-blink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+.ns-caret-blink {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: ns-caret-blink 1s step-end infinite;
+  }
+}

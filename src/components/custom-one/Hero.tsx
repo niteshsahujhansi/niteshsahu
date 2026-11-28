@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState, useSyncExternalStore } from "react";
 import { portfolioData } from "@/data/portfolioData";
 import {
   Mail,
@@ -13,8 +13,71 @@ import {
 } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/common/Icons";
 
+const ROLES = ["Backend Engineer", "Python Developer", "AI Engineer"] as const;
+const TYPE_DELAY_MS = 75;
+const DELETE_DELAY_MS = 40;
+const HOLD_FULL_MS = 1600;
+const HOLD_EMPTY_MS = 300;
+
+function subscribeReducedMotion(callback: () => void) {
+  const query = window.matchMedia("(prefers-reduced-motion: reduce)");
+  query.addEventListener("change", callback);
+  return () => query.removeEventListener("change", callback);
+}
+
+function getReducedMotionSnapshot() {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
 export function Hero() {
   const { personal } = portfolioData;
+  const [roleIndex, setRoleIndex] = useState(0);
+  const [charCount, setCharCount] = useState(0);
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  const prefersReducedMotion = useSyncExternalStore(
+    subscribeReducedMotion,
+    getReducedMotionSnapshot,
+    () => false
+  );
+
+  useEffect(() => {
+    if (prefersReducedMotion) return;
+
+    const currentRole = ROLES[roleIndex];
+    let delay = isDeleting ? DELETE_DELAY_MS : TYPE_DELAY_MS;
+
+    if (!isDeleting && charCount === currentRole.length) {
+      delay = HOLD_FULL_MS;
+    } else if (isDeleting && charCount === 0) {
+      delay = HOLD_EMPTY_MS;
+    }
+
+    const timer = window.setTimeout(() => {
+      if (!isDeleting) {
+        if (charCount < currentRole.length) {
+          setCharCount((c) => c + 1);
+        } else {
+          setIsDeleting(true);
+        }
+      } else {
+        if (charCount > 0) {
+          setCharCount((c) => c - 1);
+        } else {
+          setIsDeleting(false);
+          setRoleIndex((idx) => (idx + 1) % ROLES.length);
+        }
+      }
+    }, delay);
+
+    return () => window.clearTimeout(timer);
+  }, [charCount, isDeleting, prefersReducedMotion, roleIndex]);
+
+  const currentRole = ROLES[roleIndex];
+  const typedText = currentRole.slice(0, charCount);
+  const isPaused =
+    (!isDeleting && charCount === currentRole.length) ||
+    (isDeleting && charCount === 0);
 
   const metrics = [
     {
@@ -51,18 +114,24 @@ export function Hero() {
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-zinc-950 dark:text-white">
             {personal.name}
           </h1>
-          <p className="flex flex-col gap-0.5 sm:block text-lg sm:text-2xl font-medium text-zinc-600 dark:text-zinc-300">
-            <span>Backend Engineer</span>
-            <span
-              className="hidden sm:inline-block mx-3 h-2 w-2 rounded-full bg-zinc-400 dark:bg-zinc-600 align-middle -translate-y-[2px] select-none"
-              aria-hidden="true"
-            />
-            <span>Python Developer</span>
-            <span
-              className="hidden sm:inline-block mx-3 h-2 w-2 rounded-full bg-zinc-400 dark:bg-zinc-600 align-middle -translate-y-[2px] select-none"
-              aria-hidden="true"
-            />
-            <span>AI Engineer</span>
+          <p className="min-h-[1.75rem] sm:min-h-[2rem] text-xl sm:text-2xl font-medium text-zinc-600 dark:text-zinc-300">
+            <span className="sr-only">
+              Backend Engineer, Python Developer, AI Engineer
+            </span>
+            {prefersReducedMotion ? (
+              <span aria-hidden="true">
+                Backend Engineer · Python Developer · AI Engineer
+              </span>
+            ) : (
+              <span aria-hidden="true" className="inline-flex items-center">
+                <span>{typedText || "\u200B"}</span>
+                <span
+                  className={`ml-0.5 inline-block h-[1.1em] w-[2px] bg-zinc-900 dark:bg-zinc-100 ${
+                    isPaused ? "ns-caret-blink" : ""
+                  }`}
+                />
+              </span>
+            )}
           </p>
         </div>
 
